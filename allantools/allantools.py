@@ -1648,18 +1648,13 @@ def calc_gradev_phase(data, rate, mj, stride, confidence, noisetype):
 
     dev = np.sqrt(s / (2.0 * n)) / mj * rate
     # deverr = dev / np.sqrt(n) # old simple errorbars
-    if noisetype == 'wp':
-        alpha = 2
-    elif noisetype == 'wf':
-        alpha = 0
-    elif noisetype == 'fp':
-        alpha = -2
-    else:
-        alpha = None
+    # exponent of f in S_y(f), as ci.edf_simple expects
+    alpha = {'wp': 2, 'fp': 1, 'wf': 0, 'ff': -1, 'rf': -2}.get(noisetype)
 
     if n > 1:
         edf = ci.edf_simple(N, mj, alpha)
-        deverr = ci.confidence_interval(dev, confidence, edf)
+        lo, hi = ci.confidence_interval(dev, edf, ci=confidence)
+        deverr = [dev - lo, hi - dev]
     else:
         deverr = [0, 0]
 
