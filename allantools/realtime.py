@@ -76,10 +76,10 @@ class dev_realtime(object):
             # print "no new AF "
 
     def add_frequency(self, f):
-        """ add new frequency point, in units of Hz """
+        """ add new fractional frequency point """
         if not self.x:  # empty sequence
             self.add_phase(0)  # initialize
-        self.add_phase(self.x[-1] + f)  # integration
+        self.add_phase(self.x[-1] + f*self.tau0)  # integration
 
     def taus(self):
         """ return taus, in unit of seconds """

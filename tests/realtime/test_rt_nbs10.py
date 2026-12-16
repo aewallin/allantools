@@ -115,7 +115,23 @@ def test_ohdev_rt_nbs14_freq():
     print("freq OHDEV rt ",ohdev_rt.dev[1] ," == OADEV ", nbs14_devs[6][1])
     assert( numpy.isclose( ohdev_rt.dev[0], nbs14_devs[6][0] ))
     assert( numpy.isclose( ohdev_rt.dev[1], nbs14_devs[6][1] ))
-    
+
+@pytest.mark.parametrize("tau0", [0.5, 2.0])
+@pytest.mark.parametrize("rt_class, batch", [
+    (at.realtime.oadev_realtime, at.oadev),
+    (at.realtime.ohdev_realtime, at.ohdev),
+    (at.realtime.tdev_realtime, at.tdev),
+])
+def test_rt_freq_tau0(rt_class, batch, tau0):
+    # frequency input with tau0 != 1 must match the batch freq computation
+    afs = [1, 2]
+    rt = rt_class(afs=afs, tau0=tau0)
+    for f in nbs14_f:
+        rt.add_frequency(f)
+    _, devs, _, _ = batch(nbs14_f, rate=1.0/tau0, data_type="freq",
+                          taus=numpy.array(afs)*tau0)
+    assert numpy.allclose(rt.dev, devs)
+
 if __name__ == "__main__":
     test_oadev_rt_nbs14()
     test_oadev_rt_nbs14_freq()
