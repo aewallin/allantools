@@ -21,5 +21,20 @@ def test_gradev():
             # Seems like a loose condition
             assert(np.log(y_ax[i]/y_ax_gap[i_gap[0][0]]) < 1)
 
+
+def test_gradev_noisetype_edf():
+    # error bars are distances from dev, using each noisetype's alpha
+    alphas = {'wp': 2, 'fp': 1, 'wf': 0, 'ff': -1, 'rf': -2}
+    phase = np.cumsum(np.random.default_rng(1).standard_normal(1000))
+    for noisetype, alpha in alphas.items():
+        taus, devs, (el, eh), ns = at.gradev(
+            phase, rate=1.0, taus=[1, 4, 16], noisetype=noisetype)
+        for tau, dev, lo, hi in zip(taus, devs, el, eh):
+            edf = at.ci.edf_simple(len(phase), tau, alpha)
+            dmin, dmax = at.ci.confidence_interval(dev, edf, ci=0.9)
+            np.testing.assert_allclose([lo, hi], [dev - dmin, dmax - dev])
+
+
 if __name__ == "__main__":
     test_gradev()
+    test_gradev_noisetype_edf()
