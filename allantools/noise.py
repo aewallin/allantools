@@ -44,9 +44,12 @@ def numpy_psd(x, f_sample=1.0):
         scale fft so that output corresponds to 1-sided PSD
         output has units of [X^2/Hz] where X is the unit of x
     """
-    psd_of_x = ((2.0 / (float(len(x)) * f_sample))
-                * np.abs(np.fft.rfft(x))**2)
-    f_axis = np.linspace(0, f_sample/2.0, len(psd_of_x))  # frequency axis
+    n = len(x)
+    psd_of_x = np.abs(np.fft.rfft(x))**2 / (float(n) * f_sample)
+    # Only bins with a negative-frequency partner are doubled.
+    stop = -1 if n % 2 == 0 else None
+    psd_of_x[1:stop] *= 2
+    f_axis = np.fft.rfftfreq(n, d=1.0 / f_sample)
     return f_axis, psd_of_x
 
 
