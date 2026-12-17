@@ -42,3 +42,20 @@ def test_dataset_parameters():
     ds = Dataset()
     ds.set_input(noise.white(10), rate=1.234, data_type="frequency",
                  taus=[1, 3, 4])
+
+
+@pytest.mark.parametrize("function, rate, taus, expected", [
+    ("theo1", 1.0, [2, 4, 8], [2, 4, 8]),
+    ("oadev", 1.0, [4, 8, 16], [4, 8, 16]),
+    ("oadev", 10.0, [0.1, 0.3, 0.7], [1, 3, 7]),
+])
+def test_write_results_averaging_factor(tmp_path, function, rate, taus,
+                                        expected):
+    # the AF column is tau / tau0, not tau / taus[0]
+    ds = Dataset(noise.white(100), rate=rate, taus=taus)
+    ds.compute(function)
+    fn = tmp_path / "out.txt"
+    ds.write_results(str(fn))
+    rows = [line.split() for line in fn.read_text().splitlines()
+            if not line.startswith("#")][1:]
+    assert [int(row[0]) for row in rows] == expected
