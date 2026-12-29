@@ -34,6 +34,7 @@ Statistics
 
 .. autofunction:: adev
 .. autofunction:: oadev
+.. autofunction:: gradev
 .. autofunction:: mdev
 .. autofunction:: pdev
 .. autofunction:: hdev

@@ -21,7 +21,7 @@ def example1():
     plt.errorbar(x_ax, y_ax, yerr=[err_l, err_h], label='GRADEV, no gaps')
 
     y[int(np.floor(0.4*N)):int(np.floor(0.6*N))
-      ] = np.NaN  # Simulate missing data
+      ] = np.nan  # Simulate missing data
     x_ax, y_ax, (err_l, err_h), ns = allan.gradev(
         y, data_type='phase', rate=f, taus=x)
     plt.errorbar(x_ax, y_ax, yerr=[err_l, err_h], label='GRADEV, with gaps')
@@ -46,7 +46,7 @@ def example2():
     x_ax, y_ax, (err_l, err_h), ns = allan.gradev(
         y, data_type='phase', rate=f, taus=x)
     plt.loglog(x_ax, y_ax, 'b.', label="No gaps")
-    y[int(0.4*N):int(0.6*N,)] = np.NaN  # Simulate missing data
+    y[int(0.4*N):int(0.6*N,)] = np.nan  # Simulate missing data
     x_ax, y_ax, (err_l, err_h), ns = allan.gradev(
         y, data_type='phase', rate=f, taus=x)
     plt.loglog(x_ax, y_ax, 'g.', label="With gaps")
