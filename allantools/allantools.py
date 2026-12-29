@@ -1545,7 +1545,7 @@ def mtie_phase_fast(phase, rate=1.0, data_type="phase", taus=None):
 
 
 def gradev(data, rate=1.0, data_type="phase", taus=None, ci=0.9, noisetype='wp'):
-    """ Gap resistant overlapping Allan deviation
+    """ Gap resistant overlapping Allan deviation, where np.nan data points are treated as data gaps.
 
     Parameters
     ----------
@@ -1587,6 +1587,9 @@ def gradev(data, rate=1.0, data_type="phase", taus=None, ci=0.9, noisetype='wp')
     ns: np.array
         numper of terms n in the adev estimate.
 
+    References
+    ----------
+    * [Sesia2008]_.
     """
     if data_type == "freq":
         print("Warning : phase data is preferred as input to gradev()")
